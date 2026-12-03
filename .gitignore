@@ -1,0 +1,6 @@
+.env
+.local/
+__pycache__/
+*.pyc
+output/
+__MACOSX/

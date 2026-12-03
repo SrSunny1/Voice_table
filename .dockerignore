@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.local
+.env
+tests
+__MACOSX
+output
+*.md

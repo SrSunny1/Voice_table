@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: voice-table
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: ALLOWED_HOSTS
+        value: "*"
