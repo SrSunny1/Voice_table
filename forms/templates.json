@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "course_progress",
+      "title": "课程阶段进展表",
+      "shortTitle": "课程进展",
+      "fields": [
+        {"id": "course", "label": "课程", "type": "text", "required": true},
+        {"id": "project", "label": "项目名称", "type": "text", "required": true},
+        {"id": "reporter", "label": "提交人", "type": "text", "required": true},
+        {"id": "report_date", "label": "提交日期", "type": "date", "required": true},
+        {"id": "progress", "label": "当前进展", "type": "multiline", "required": true},
+        {"id": "next_steps", "label": "下一步计划", "type": "multiline", "required": true},
+        {"id": "team_size", "label": "成员数量", "type": "integer", "min": 0, "required": false},
+        {"id": "attachments", "label": "附件说明", "type": "multiline", "required": false},
+        {"id": "notes", "label": "备注", "type": "multiline", "required": false},
+        {"id": "phase", "label": "阶段", "type": "text", "required": false}
+      ]
+    },
+    {
+      "id": "travel_request",
+      "title": "差旅申请表",
+      "shortTitle": "差旅申请",
+      "fields": [
+        {"id": "applicant", "label": "申请人", "type": "text", "required": true},
+        {"id": "origin", "label": "出发地点", "type": "text", "required": true},
+        {"id": "destination", "label": "目的地点", "type": "text", "required": true},
+        {"id": "start_date", "label": "开始日期", "type": "date", "required": true},
+        {"id": "end_date", "label": "结束日期", "type": "date", "required": true},
+        {"id": "purpose", "label": "出差事由", "type": "multiline", "required": true},
+        {"id": "transport", "label": "交通方式", "type": "text", "required": true},
+        {"id": "transport_budget", "label": "交通预算", "type": "money", "currency": "CNY", "required": true},
+        {"id": "lodging_budget", "label": "住宿预算", "type": "money", "currency": "CNY", "required": true},
+        {"id": "notes", "label": "备注", "type": "multiline", "required": false},
+        {"id": "nights", "label": "住宿晚数", "type": "integer", "min": 0, "required": false},
+        {"id": "exception", "label": "例外说明", "type": "multiline", "required": false}
+      ]
+    },
+    {
+      "id": "equipment_repair",
+      "title": "设备报修单",
+      "shortTitle": "设备报修",
+      "fields": [
+        {"id": "reporter", "label": "报修人", "type": "text", "required": true},
+        {"id": "equipment", "label": "设备名称", "type": "text", "required": true},
+        {"id": "location", "label": "设备地点", "type": "text", "required": true},
+        {"id": "fault", "label": "故障现象", "type": "multiline", "required": true},
+        {"id": "urgency", "label": "紧急程度", "type": "text", "required": false},
+        {"id": "needed_by", "label": "期望修复时间", "type": "text", "required": false},
+        {"id": "asset_number", "label": "设备编号", "type": "text", "required": false},
+        {"id": "contact", "label": "联系方式", "type": "text", "required": false}
+      ]
+    },
+    {
+      "id": "leave_request",
+      "title": "请假申请单",
+      "shortTitle": "请假申请",
+      "fields": [
+        {"id": "applicant", "label": "申请人", "type": "text", "required": true},
+        {"id": "leave_type", "label": "请假类型", "type": "text", "required": true},
+        {"id": "start_date", "label": "开始日期", "type": "date", "required": true},
+        {"id": "start_time", "label": "开始时段", "type": "time_or_period", "required": false},
+        {"id": "end_date", "label": "结束日期", "type": "date", "required": true},
+        {"id": "end_time", "label": "结束时段", "type": "time_or_period", "required": false},
+        {"id": "reason", "label": "请假事由", "type": "multiline", "required": true},
+        {"id": "handover", "label": "交接安排", "type": "multiline", "required": false}
+      ]
+    },
+    {
+      "id": "experiment_record",
+      "title": "实验记录表",
+      "shortTitle": "实验记录",
+      "fields": [
+        {"id": "experimenter", "label": "实验人", "type": "text", "required": true},
+        {"id": "experiment", "label": "实验名称", "type": "text", "required": true},
+        {"id": "experiment_date", "label": "实验日期", "type": "date", "required": true},
+        {"id": "objective", "label": "实验目的", "type": "multiline", "required": false},
+        {"id": "conditions", "label": "实验条件", "type": "multiline", "required": false},
+        {"id": "observations", "label": "观察结果", "type": "multiline", "required": true},
+        {"id": "next_steps", "label": "后续计划", "type": "multiline", "required": false}
+      ]
+    },
+    {
+      "id": "expense_claim",
+      "title": "费用报销单",
+      "shortTitle": "费用报销",
+      "fields": [
+        {"id": "claimant", "label": "报销人", "type": "text", "required": true},
+        {"id": "expense_type", "label": "费用类别", "type": "text", "required": true},
+        {"id": "expense_date", "label": "发生日期", "type": "date", "required": true},
+        {"id": "amount", "label": "报销金额", "type": "money", "currency": "CNY", "required": true},
+        {"id": "purpose", "label": "费用用途", "type": "multiline", "required": true},
+        {"id": "receipt_count", "label": "票据张数", "type": "integer", "min": 0, "required": false},
+        {"id": "receipt_type", "label": "票据类型", "type": "text", "required": false},
+        {"id": "notes", "label": "备注", "type": "multiline", "required": false}
+      ]
+    }
+  ]
+}

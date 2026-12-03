@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f5"><title>语音填报工作台</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>语音填报工作台</div>
+    <div class="top-actions">
+      <div class="draft-picker"><span>当前草稿</span>
+        <div id="draft-menu">
+          <button id="drafts" aria-expanded="false" aria-controls="draft-list"><span id="draft-name">打开草稿</span></button>
+          <div id="draft-list" role="group" aria-label="草稿列表" hidden></div>
+        </div>
+      </div>
+      <button id="open-library"><span class="clock-icon" aria-hidden="true"></span>历史记录</button>
+      <button id="new"><span class="plus-icon" aria-hidden="true"></span>新建草稿</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="workspace-head">
+    <div><h1>表单填报</h1><p>选择表单类型，或通过口述自动识别。</p></div>
+    <div class="template-tools">
+      <label class="type-picker" for="modes">表单类型
+        <select id="modes" disabled><option value="">自动识别</option></select>
+      </label>
+      <button id="new-template"><span class="plus-icon" aria-hidden="true"></span>自定义模板</button>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="card voice" aria-labelledby="input-heading">
+      <div class="recorder">
+        <div class="section-head"><h2 id="input-heading">语音输入</h2><span id="elapsed" role="timer" aria-label="本次录音时长">00:00</span></div>
+        <div class="sound" aria-hidden="true"><canvas id="waveform" width="640" height="112"></canvas></div>
+        <div class="recorder-state"><strong id="live" role="status">麦克风待机</strong><small id="voice-hint">可连续口述，也可以直接更正字段。</small></div>
+        <button id="record" type="button">开始录音</button>
+      </div>
+      <details id="supplement" open>
+        <summary>文字补充</summary>
+        <form id="text-form">
+          <div class="text-box"><textarea id="utterance" aria-label="文字补充" rows="2" placeholder="例如：错了，申请人是王五"></textarea><button type="submit" id="send">发送</button></div>
+        </form>
+      </details>
+      <div id="config-note" class="config" hidden>语音和文字补充暂不可用。你可以手动编辑表单并导出。</div>
+    </section>
+
+    <section class="card sheet" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <div class="sheet-heading"><span class="overline" id="sheet-label">表单预览</span><h2 id="sheet-title">等待识别表单</h2></div>
+        <div class="sheet-controls"><button id="edit-template" hidden>编辑模板</button><button id="edit" hidden>编辑字段</button></div>
+      </div>
+      <div class="meter-wrap" id="meter-wrap" hidden>
+        <div class="meter-label"><span id="state"></span><span id="progress"></span></div>
+        <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+      </div>
+      <div id="question" class="question" aria-live="polite" hidden></div>
+      <div id="empty-preview" hidden>
+        <div class="paper-stack" aria-hidden="true"><div class="paper"><i></i><b></b><b></b><b></b></div><span class="paper-audio"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p>试着说“我要请假，申请人是张三”。</p>
+        <button type="button" id="choose-type">选择表单类型</button>
+      </div>
+      <div id="fields"></div>
+      <div class="sheet-history"><details id="history" hidden><summary>字段修改历史与撤销</summary><div id="history-list"></div></details><small id="change-key" hidden>本次修改</small></div>
+      <footer id="actions" hidden>
+        <div class="exports"><span>导出</span><button data-format="html">HTML</button><button data-format="pdf">PDF</button><button data-format="json">JSON</button></div>
+        <div class="form-buttons"><button id="save-named">保存</button><button id="submit" class="primary">确认提交</button></div>
+      </footer>
+    </section>
+
+    <section class="card conversation" aria-labelledby="transcript-heading">
+      <div class="section-head"><h2 id="transcript-heading">识别记录</h2><span class="caption">本次会话</span></div>
+      <div id="transcript" role="log" aria-live="polite"><p class="empty">开始录音后，这里会显示你的口述内容。</p></div>
+    </section>
+  </div>
+  <p id="notice" role="status" aria-live="polite"></p>
+</main>
+<dialog id="template-dialog" aria-labelledby="template-heading">
+  <form id="template-form">
+    <h2 id="template-heading">自定义模板</h2>
+    <label for="template-name">模板名称</label>
+    <input id="template-name" maxlength="60" required autocomplete="off" placeholder="例如：会议纪要">
+    <div class="section-head template-fields-heading"><h3>表单字段</h3><button type="button" id="add-field">＋ 添加字段</button></div>
+    <div id="template-fields"></div>
+    <p id="template-version-note" class="caption" hidden>修改将用于新建的表单。已有草稿和历史记录保留原模板。</p>
+    <p id="template-error" class="dialog-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" id="delete-template" class="danger" hidden>删除模板</button><button type="button" id="cancel-template">取消</button><button type="submit" id="save-template" class="primary">保存并使用</button></div>
+  </form>
+</dialog>
+<dialog id="delete-template-dialog" aria-labelledby="delete-template-title" aria-describedby="delete-template-description">
+  <h2 id="delete-template-title">删除模板</h2>
+  <p id="delete-template-description"></p>
+  <div class="dialog-actions"><button type="button" id="keep-template" autofocus>取消</button><button type="button" id="confirm-delete-template" class="danger">确认删除</button></div>
+</dialog>
+<dialog id="save-dialog" aria-labelledby="save-heading">
+  <form id="name-form">
+    <h2 id="save-heading">保存表单</h2>
+    <label for="form-name">表单名称</label>
+    <input id="form-name" required placeholder="输入便于查找的名称" autocomplete="off" autofocus>
+    <p class="dialog-error" id="save-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" id="cancel-save">取消</button><button class="primary" id="confirm-save">保存到历史记录</button></div>
+  </form>
+</dialog>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="section-head"><h2 id="library-title">历史记录</h2><button id="close-library">关闭</button></div>
+  <section id="library-search">
+    <label for="search-name">按表单名称查找</label>
+    <input type="search" id="search-name" placeholder="输入全部或部分名称" autocomplete="off">
+    <div id="saved-list"></div>
+  </section>
+  <section id="library-detail" hidden>
+    <button id="back-to-results">返回列表</button>
+    <h3 id="saved-title"></h3><p class="caption" id="saved-meta"></p>
+    <div id="saved-fields"></div>
+    <div class="dialog-actions">
+      <div id="saved-exports" class="exports" hidden><span>导出</span><button>HTML</button><button>PDF</button><button>JSON</button></div>
+      <button id="resume-saved" class="primary">继续编辑当前草稿</button>
+    </div>
+  </section>
+  <p class="dialog-error" id="library-error" role="alert"></p>
+</dialog>
+</body></html>

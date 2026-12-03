@@ -1,0 +1,5 @@
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+websockets>=14,<17
+python-dotenv>=1,<2
+reportlab>=4.2,<5
